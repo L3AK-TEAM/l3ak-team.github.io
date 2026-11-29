@@ -1,10 +1,19 @@
 /** Highest first: the order the team page groups by. */
-export const RANKS = ["admin", "grandmaster", "member"] as const;
+export const RANKS = ["admin", "ll-admin", "grandmaster", "member"] as const;
 export type Rank = (typeof RANKS)[number];
+
+/** How each rank reads in headings and the shell; the keys stay slug-safe for ids. */
+export const RANK_LABELS: Record<Rank, string> = {
+  admin: "admin",
+  "ll-admin": "little l3ak admin",
+  grandmaster: "grandmaster",
+  member: "member",
+};
 
 /** Rendered as plain-text labels, in this order, so no icon set is needed. */
 export const LINK_KINDS = {
   github: "github",
+  site: "site",
 } as const;
 export type LinkKind = keyof typeof LINK_KINDS;
 
@@ -13,7 +22,6 @@ export interface Member {
   rank: Rank;
   /** Categories they play, e.g. "crypto", "pwn". */
   focus: string[];
-  /** Staff only: plain members are listed by handle and focus alone. */
   bio?: string;
   /** A file in src/assets/pfp/. Without one, the team page draws randomart. */
   pfp?: string;
@@ -26,12 +34,15 @@ export const MEMBERS: Member[] = [
   { handle: "0x157", rank: "admin", focus: ["forensics", "misc"], bio: "Box inspector and BTLO enjoyer, forced to solve the sanity check every CTF.", links: { github: "https://github.com/0x157" } },
   { handle: "Matthias", rank: "admin", focus: ["crypto", "misc"], bio: "Solves just about anything. One weakness: installing sagemath.", links: { github: "https://github.com/0x-Matthias" } },
   { handle: "Atzr", rank: "admin", focus: ["pwn", "rev"], bio: "Full-stack in the literal sense: x86-TSO up through the VDOM. On the hunt for 100% stability in AFL.", pfp: "atzr.png", links: { github: "https://github.com/dylanmiddendorf" } },
-  { handle: "OnyxCinder", rank: "admin", focus: ["osint"], bio: "Foo baron", pfp: "onyxcinder.png", links: {} },
-  { handle: "Purple", rank: "admin", focus: ["osint"], bio: "FOO", pfp: "purple.png", links: {} },
+  { handle: "Purple", rank: "admin", focus: ["osint"], bio: "LL3ak founder.", pfp: "purple.png", links: {} },
   { handle: "S1mple", rank: "admin", focus: ["crypto", "web"], bio: "Crypto is the canvas, web is the stage.", links: { github: "https://github.com/Yazan03" } },
+  { handle: "0x8366", rank: "admin", focus: ["osint"], bio: "Geoint cat. Curious about esoteric systems of knowledge.",  pfp: "onyxcinder.png", links: { github: "https://github.com/OnyxCinder" } },
+  { handle: "FªustHªcks", rank: "ll-admin", focus: ["forensics", "web"], bio: "3 DPRK members in a trench coat. DE&TH comes for all hackers.", links: {} },
 
   { handle: "gromji", rank: "grandmaster", focus: ["crypto", "pwn", "rev", "blockchain"], bio: "Crypto, pwn, rev, blockchain. Name it, he can solve it.", links: {} },
   { handle: "rabbitsthecat", rank: "grandmaster", focus: ["crypto", "rev"], bio: "Smart contract hacker and competitive programmer. A cat that is also a rabbit, by quantum superposition.", links: { github: "https://github.com/kennyhow" } },
+  { handle: "minyawy", rank: "grandmaster", focus: ["crypto", "osint", "web"], bio: "Can escape sandboxes, firewalls, and containers. Still can't exit Vim.", links: {} },
+  { handle: "0x1622", rank: "grandmaster", focus: ["rev", "web", "misc"], bio: "anti anti-ai expert", links: { site: "https://5hriram.com/" } },
   { handle: "0xFr3nzy", rank: "member", focus: ["osint", "web"], links: {} },
   { handle: "__fastcall", rank: "member", focus: ["rev"], links: {} },
   { handle: "Andyrew", rank: "member", focus: ["crypto", "forensics", "rev"], links: {} },
@@ -46,11 +57,13 @@ export const MEMBERS: Member[] = [
   { handle: "CEA", rank: "member", focus: ["web"], links: {} },
   { handle: "d3cryptor.dll", rank: "member", focus: ["osint", "pwn"], links: {} },
   { handle: "daffainf", rank: "member", focus: ["crypto", "pwn", "rev", "web"], links: {} },
+  { handle: "aresinheaven", rank: "member", focus: ["crypto", "blockchain"], bio: "pen paper and nfak 🌹", links: {} },
+  { handle: "Qurti", rank: "member", focus: ["web", "ad", "forensics"], bio: "Finnish, loves cybersec especially red teaming, malware analysis, pentesting and cats!",  pfp: "qurti.png", links: {} },
 ];
 
 /** The one-word label the shell's `members` prints: staff by rank, everyone else by focus. */
 export function roleLabel(m: Member): string {
-  return m.rank === "member" ? m.focus.join(", ") : m.rank;
+  return m.rank === "member" ? m.focus.join(", ") : RANK_LABELS[m.rank];
 }
 
 /** Links in `LINK_KINDS` order, dropping the ones a member has not set. */

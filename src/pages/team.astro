@@ -4,7 +4,7 @@ import Layout from "../layouts/Layout.astro";
 import ManPage from "../components/ManPage.astro";
 import Portrait from "../components/Portrait.astro";
 import { META } from "../data/site";
-import { MEMBERS, RANKS, memberLinks } from "../data/members";
+import { MEMBERS, RANKS, RANK_LABELS, memberLinks } from "../data/members";
 
 const groups = RANKS.map((rank) => ({
   rank,
@@ -34,44 +34,28 @@ const groups = RANKS.map((rank) => ({
     {
       groups.map((g) => (
         <section aria-labelledby={`g-${g.rank}`}>
-          <h2 id={`g-${g.rank}`}>{g.rank.toUpperCase()}S</h2>
-          {g.rank === "member" ? (
-            // Members get no picture or bio: one line each, handle then focus.
-            <ul class="roll">
-              {g.members.map((m) => (
-                <li>
+          <h2 id={`g-${g.rank}`}>{RANK_LABELS[g.rank].toUpperCase()}S</h2>
+          <ul class="members">
+            {g.members.map((m) => (
+              <li class="member">
+                <Portrait handle={m.handle} pfp={m.pfp} />
+                <div class="body">
                   <b>{m.handle}</b>
-                  <span>
+                  <div>
                     {m.focus.map((f, i) => (
                       <>{i > 0 && ", "}<i>{f}</i></>
                     ))}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <ul class="members">
-              {g.members.map((m) => (
-                <li class="member">
-                  <Portrait handle={m.handle} pfp={m.pfp} />
-                  <div class="body">
-                    <b>{m.handle}</b>
-                    <div>
-                      {m.focus.map((f, i) => (
-                        <>{i > 0 && ", "}<i>{f}</i></>
-                      ))}
-                    </div>
-                    {m.bio && <p class="bio">{m.bio}</p>}
-                    {memberLinks(m).map((l) => (
-                      <div>
-                        <a href={l.href} rel="me noopener">{l.href.replace(/^https?:\/\//, "")}</a>
-                      </div>
-                    ))}
                   </div>
-                </li>
-              ))}
-            </ul>
-          )}
+                  {m.bio && <p class="bio">{m.bio}</p>}
+                  {memberLinks(m).map((l) => (
+                    <div>
+                      <a href={l.href} rel="me noopener">{l.href.replace(/^https?:\/\//, "")}</a>
+                    </div>
+                  ))}
+                </div>
+              </li>
+            ))}
+          </ul>
         </section>
       ))
     }
@@ -111,21 +95,6 @@ const groups = RANKS.map((rank) => ({
 
   .bio {
     margin: 1lh 0 0;
-  }
-
-  /* Handles in one column wide enough for any of them, focus after. */
-  .roll {
-    list-style: none;
-    padding: 0;
-    display: grid;
-    grid-template-columns: max-content 1fr;
-    column-gap: 3ch;
-  }
-
-  .roll li {
-    display: grid;
-    grid-template-columns: subgrid;
-    grid-column: 1 / -1;
   }
 
   @media (max-width: 640px) {
