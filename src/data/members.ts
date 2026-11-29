@@ -37,7 +37,7 @@ export const MEMBERS: Member[] = [
   { handle: "Atzr", rank: "admin", focus: ["pwn", "rev"], bio: "Full-stack in the literal sense: x86-TSO up through the VDOM. On the hunt for 100% stability in AFL.", pfp: "atzr.png", links: { github: "https://github.com/dylanmiddendorf" } },
   { handle: "Purple", rank: "admin", focus: ["osint"], bio: "LL3ak founder.", pfp: "purple.png", links: {} },
   { handle: "S1mple", rank: "admin", focus: ["crypto", "web"], bio: "Crypto is the canvas, web is the stage.", links: { github: "https://github.com/Yazan03" } },
-  { handle: "0x8366", rank: "admin", focus: ["osint"], bio: "Geoint cat. Curious about esoteric systems of knowledge.",  pfp: "onyxcinder.png", links: { github: "https://github.com/OnyxCinder" } },
+  { handle: "0x8366", rank: "admin", focus: ["osint"], bio: "Geoint cat. Curious about esoteric systems of knowledge.",  pfp: "onyxcinder.png", links: { github: "https://github.com/0x8366" } },
   { handle: "FªustHªcks", rank: "ll-admin", focus: ["forensics", "web"], bio: "3 DPRK members in a trench coat. DE&TH comes for all hackers.", links: {} },
 
   { handle: "gromji", rank: "grandmaster", focus: ["crypto", "pwn", "rev", "blockchain"], bio: "Crypto, pwn, rev, blockchain. Name it, he can solve it.", links: {} },
