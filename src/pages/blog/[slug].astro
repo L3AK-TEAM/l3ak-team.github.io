@@ -1,0 +1,43 @@
+---
+import { getCollection, render, type CollectionEntry } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import Pager from "../../components/Pager.astro";
+import { META } from "../../data/site";
+import "katex/dist/katex.min.css";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("blogs");
+  return posts.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+interface Props {
+  entry: CollectionEntry<"blogs">;
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const p = entry.data;
+const file = `${entry.id}.md`;
+
+// The file's own front matter, shown as the raw YAML it is, in schema order.
+const frontmatter = [
+  "---",
+  `authors: ${p.authors.join(", ")}`,
+  `date: ${p.date.toISOString().slice(0, 10)}`,
+  `title: ${p.title}`,
+  `event: ${p.event}`,
+  `blurb: ${p.blurb}`,
+  "---",
+].join("\n");
+---
+
+<Layout title={`${p.title} - ${META.title}`} description={p.blurb}>
+  <Pager command={`mdcat -p ${file}`} prompt={file} quitTo="/blog/">
+    <article class="md">
+      <pre class="frontmatter">{frontmatter}</pre>
+      <div class="prose">
+        <Content />
+      </div>
+    </article>
+  </Pager>
+</Layout>

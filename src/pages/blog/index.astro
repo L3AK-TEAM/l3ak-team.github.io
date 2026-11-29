@@ -1,0 +1,83 @@
+---
+// `man 7 l3ak-blog` — the index as a manual page, each post a tagged
+// paragraph the way man(7) lays out .TP: the title, then the rest indented.
+import Layout from "../../layouts/Layout.astro";
+import ManPage from "../../components/ManPage.astro";
+import { META } from "../../data/site";
+import { listPosts } from "../../lib/blog";
+
+const posts = await listPosts();
+---
+
+<Layout title={`Blog - ${META.title}`} description="The L3ak blog.">
+  <ManPage name="l3ak-blog" section={7} manual="L3ak Team Manual">
+    <section>
+      <h2>NAME</h2>
+      <p>l3ak-blog - what L3ak has been up to outside the challenges</p>
+    </section>
+
+    <section>
+      <h2>DESCRIPTION</h2>
+      <p>
+        {posts.length} {posts.length === 1 ? "post" : "posts"}, newest first. Each opens in the
+        pager as its Markdown source; press <b>q</b> there to come back to this page.
+      </p>
+    </section>
+
+    <section>
+      <h2>POSTS</h2>
+      <dl class="posts">
+        {
+          posts.map((p) => (
+            <>
+              <dt>
+                <a href={p.url}>{p.title}</a>
+              </dt>
+              <dd>
+                <p>{p.blurb}</p>
+                <p>
+                  <i>{p.event}</i>, by {p.authors.join(", ")}, {p.date}.
+                </p>
+              </dd>
+            </>
+          ))
+        }
+      </dl>
+    </section>
+
+    <section>
+      <h2>SEE ALSO</h2>
+      <p>
+        <a href="/writeups/">l3ak-writeups</a>(7), <a href="/team/">l3ak-team</a>(7),{" "}
+        <a href="/contests/">l3ak-contests</a>(7)
+      </p>
+    </section>
+  </ManPage>
+</Layout>
+
+<style>
+  dt + dd + dt {
+    margin-top: 1lh;
+  }
+
+  dt a {
+    font-weight: 700;
+  }
+
+  /* .TP's default indent: seven more cells under the tag. */
+  dd {
+    margin: 0 0 0 7ch;
+  }
+
+  /* Blurb and byline sit on consecutive lines, not a paragraph apart. */
+  dd p,
+  dd p + p {
+    margin: 0;
+  }
+
+  @media (max-width: 640px) {
+    dd {
+      margin-left: 3ch;
+    }
+  }
+</style>
