@@ -14,6 +14,7 @@ export const RANK_LABELS: Record<Rank, string> = {
 export const LINK_KINDS = {
   github: "github",
   site: "site",
+  medium: "medium",
 } as const;
 export type LinkKind = keyof typeof LINK_KINDS;
 
@@ -58,7 +59,7 @@ export const MEMBERS: Member[] = [
   { handle: "d3cryptor.dll", rank: "member", focus: ["osint", "pwn"], links: {} },
   { handle: "daffainf", rank: "member", focus: ["crypto", "pwn", "rev", "web"], links: {} },
   { handle: "aresinheaven", rank: "member", focus: ["crypto", "blockchain"], bio: "pen paper and nfak 🌹", links: {} },
-  { handle: "Qurti", rank: "member", focus: ["web", "ad", "forensics"], bio: "Finnish, loves cybersec especially red teaming, malware analysis, pentesting and cats!",  pfp: "qurti.png", links: {} },
+  { handle: "Qurti", rank: "member", focus: ["web", "ad", "forensics"], bio: "Finnish, loves cybersec especially red teaming, malware analysis, pentesting and cats!",  pfp: "qurti.png", links: { site: "https://qurtisweb.pages.dev/", medium: "https://purpleware.medium.com/" } },
 ];
 
 /** The one-word label the shell's `members` prints: staff by rank, everyone else by focus. */
