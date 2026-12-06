@@ -208,7 +208,7 @@ EPFL{I-T0LD-YOU-TO-WR1T3-IT-DOWN263917133799}
 
 
 Hours earlier we already had it but without the typo.
-![image](https://i.imgur.com/oujbnT0.png)
+![image](https://i.imgur.com/ME2XNGQ.png)
 
 
 
