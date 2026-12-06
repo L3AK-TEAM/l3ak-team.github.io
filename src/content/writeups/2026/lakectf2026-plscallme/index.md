@@ -211,7 +211,8 @@ Hours earlier we already had it but without the typo.
 ![image](https://i.imgur.com/ME2XNGQ.png)
 
 
-
+And a wise man already told us:
+![image](https://i.imgur.com/Y51VqPu.png)
 
 
 
