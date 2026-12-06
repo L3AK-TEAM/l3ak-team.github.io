@@ -1,8 +1,9 @@
 ---
-authors: Qurti, FaustHacks
+author: Qurti, FaustHacks
 cat: misc
 date: 2026-12-05
-title: Pls Call Me 
+title: Pls Call Me
+chal: PlsCallMe
 event: Lake CTF 2026 Qualifiers
 blurb: Extracting a Hidden Flag from a Voice Call Capture.
 ---
