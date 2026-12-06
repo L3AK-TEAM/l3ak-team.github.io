@@ -159,6 +159,7 @@ It gets better and better as we mess with the audio file using audacity, capcut 
 
 
 Some of our honorable attempts from start to end (Sorted from oldest to newest):
+- Thank you [Beano](https://github.com/Beano0) for writing these <3
 ```
 EPFL{10E0EL-YL-TL-WR1T3-IT-TNWN}
 EPFL{1-E0LE-YL-TL-WR1T3-IT-TNWN}
@@ -170,7 +171,7 @@ EPFL{1-E0LE-YOU-2-WR1T3-IT-DOWN}
 EPFL{1-T0LD-YOU-2-WR1T3-IT-DOWN}
 EPFL{1-E0LE-YOU-2-WR1T3-IT-TNWN}
 EPFL{1_T0LD_YOU_2_WR1T3_IT_DOWN}
-EPFL{1–T0LD–YOU–2–WR1T3–IT–DOWN}
+EPFL{1-T0LD-YOU-2-WR1T3-IT-DOWN}
 EPFL{1-T0LD-YOU-2-WR1T3-IT-DOWN}
 EPFL{1-T0LE-YLU-TL-WR1T3-IT-TDWN}
 EPFL{1-T0LD-YOU-TO-WR1T3-IT-DOWN}
