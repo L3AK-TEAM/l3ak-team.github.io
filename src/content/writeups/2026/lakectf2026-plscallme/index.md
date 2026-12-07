@@ -11,7 +11,7 @@ blurb: Extracting a Hidden Flag from a Voice Call Capture.
 ![image](https://i.imgur.com/svD4JpL.png)
 
 
-A challenge that was a full-on rollercoaster of emotions. Huge thanks to the author while this was painful it was also extremely fun!
+A challenge that was a full-on rollercoaster of emotions. Huge thanks to the author, while this was painful, it was also extremely fun!
 
 
 From:
