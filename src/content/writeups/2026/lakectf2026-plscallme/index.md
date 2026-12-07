@@ -1,5 +1,5 @@
 ---
-author: Qurti, FaustHacks
+author: Qurti and FaustHacks
 cat: misc
 date: 2026-12-05
 title: Pls Call Me
@@ -83,7 +83,7 @@ Audio 1: This contains the voice call itself.
 
 Audio 2: This contains keypresses and background noise (We didn't know this until a couple of hours later).
 
-- At first we thought the audio file 2 was useless and purely contained background noise, as it sounded like wind when amplified and slowed down. (This was a big overlook, that came to bite us later).
+- At first we thought that audio file 2 was useless and purely contained background noise, as it sounded like wind when amplified and slowed down. (This was a big oversight, that came to bite us later).
 
 
 We kept on listening to the audio and slowly making progress on the confidence of what we're hearing as the flag. After lots of tweaking we were really confident about our flag yet it was incorrect, so we knew what we were hearing ~~is~~ *should be* correct but we're still missing something... 
