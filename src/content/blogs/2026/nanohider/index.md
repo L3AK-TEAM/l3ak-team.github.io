@@ -91,7 +91,7 @@ long sysconf(int name)
     return real_sysconf(name);
 }
 ```
-With our small bypass, the installer now thinks our machine has 108 cpu threads currently online. This makes it attempt to install the miner payload designed for more powerful and high end servers. So we can run `sudo LD_PRELOAD=$PWD/spoof.so ./a.elf -sshd` to run make the binary think its being ran on a high end server.
+With our small bypass, the installer now thinks our machine has 108 cpu threads currently online. This makes it attempt to install the miner payload designed for more powerful and high end servers. So we can run `sudo LD_PRELOAD=$PWD/spoof.so ./a.elf -sshd` to make the binary think its being ran on a high end server.
 
 The installer picks the build by a certain core counter, if <=104 CPUs, it downloads ``/var/log/log`` from ``/downloads/log`` (the endpoint of TA infra), and if >=105 CPUs, it downloads ``/var/log/log`` but from ``/downloads/limit/log``
 
