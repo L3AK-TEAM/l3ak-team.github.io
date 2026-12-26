@@ -39,7 +39,7 @@ The reason for this line of thought is because we don't see any signs of comprom
 
 
 ## Stage 2 - Installer 
-The installer does various things. First of all if the `-sshd` flag is passed and it's running as root it'll attempt to full installation, the installer starts by moving files and changing file attributes. After doing this it attempts to download a file from its C2 to `/usr/log` and runs it once. Third, it ensures ssh is running, creates a cronjob, runs the cronjob and creates a backdoor user with username `systemd`and pass `systemd.sshdd.so`. Next the installer checks if various files exists, if they do not it downloads them and it also checks which "script" variant it should download based on a simple cpu thread count check which you can see below.
+The installer does various things. First of all if the `-sshd` flag is passed and it's running as root it'll attempt to full installation, the installer starts by moving files and changing file attributes. After doing this it attempts to download a file from its C2 to `/usr/log` and runs it once. Third, it ensures ssh is running, creates a cronjob, runs the cronjob and creates a backdoor user with username `systemd` and pass `systemd.sshdd.so`. Next the installer checks if various files exists, if they do not it downloads them and it also checks which "script" variant it should download based on a simple cpu thread count check which you can see below.
 ```
         cpus = get_cpu_count();
         url = C2_URL_SCRIPT;
@@ -234,7 +234,7 @@ Crypto-miner
 
 
 
-### Yara rule to detect the artifacts we found
+### Yara rules to detect the artifacts we found
 
 - ``proxinstaller.elf`` aka internally as ``a.elf`` - SHA256: ``c8e59338f471e255a40e13ef810db7db98ce018e417211ca0bdf90ef8cdd3894`` (Dropper/Installer)
 - ``sshdd.so`` - SHA256: ``781397b77fe46c3aeea2087584860eb5125b332d8e875c0d2f4b8f57a1b6ad6c`` (Defense Evasion, Process Hiding)
