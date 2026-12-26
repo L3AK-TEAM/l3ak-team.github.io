@@ -307,7 +307,8 @@ Crypto-miner
     condition:
         uint32(0) == 0x464c457f and uint16(0x10) == 3 and filesize < 1MB and
         ( ($e1 and $e2) or 4 of ($e*) or (1 of ($m*) and 2 of ($f*)) )
-}```
+}
+```
 
 
 
