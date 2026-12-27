@@ -239,6 +239,15 @@ Crypto-miner
 - ``proxinstaller.elf`` aka internally as ``a.elf`` - SHA256: ``c8e59338f471e255a40e13ef810db7db98ce018e417211ca0bdf90ef8cdd3894`` (Dropper/Installer)
 - ``sshdd.so`` - SHA256: ``781397b77fe46c3aeea2087584860eb5125b332d8e875c0d2f4b8f57a1b6ad6c`` (Defense Evasion, Process Hiding)
 
+#### YARAhub links to our rules
+
+- https://yaraify.abuse.ch/yarahub/rule/Linux_Installer_SystemdSshdd_Watchdog/
+- https://yaraify.abuse.ch/yarahub/rule/Linux_ldpreload_sshdd_reference/
+- https://yaraify.abuse.ch/yarahub/rule/Linux_Rootkit_sshdd_ldpreload_MinerHider/
+
+
+
+
 ```rule Linux_Installer_SystemdSshdd_Watchdog
 {
     meta:
